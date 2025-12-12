@@ -1,0 +1,115 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #000;
+  min-height: 100vh;
+}
+
+.fondo {
+  background: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.95)),
+              url('https://images.unsplash.com/photo-1489599460483-7ec855e9dfc8?w=1920') center/cover fixed;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: white;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Título responsive */
+h1 {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: bold;
+  color: #ff3366;
+  margin-bottom: 50px;
+  text-shadow: 0 0 30px #ff3366;
+}
+
+/* Tarjetas responsivas */
+.tarjeta {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: clamp(25px, 6vw, 40px);
+  margin: 25px auto;
+  max-width: 90%;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+
+label {
+  display: block;
+  font-size: clamp(1.3rem, 4.5vw, 1.FontSize6rem);
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #ffd700;
+}
+
+select {
+  width: 100%;
+  padding: clamp(14px, 4vw, 18px);
+  font-size: clamp(1.1rem, 4vw, 1.3rem);
+  border-radius: 15px;
+  border: none;
+  background: white;
+  color: #000;
+  font-weight: 600;
+}
+
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(255,51,102,0.5);
+}
+
+/* Resultado responsivo */
+.resultado {
+  margin-top: 40px;
+  padding: clamp(30px, 8vw, 50px);
+  background: rgba(255, 51, 102, 0.15);
+  border: 2px solid #ff3366;
+  border-radius: 25px;
+  animation: aparecer 1s ease-out;
+  max-width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.resultado h2 {
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  color: #ffd700;
+  margin-bottom: 20px;
+}
+
+.resultado p {
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  margin: 12px 0;
+}
+
+strong {
+  color: #ff3366;
+  font-size: clamp(1.8rem, 7vw, 2.5rem);
+}
+
+/* Extra pequeño (móviles pequeños) */
+@media (max-width: 380px) {
+  h1 { font-size: 2.3rem; margin-bottom: 40px; }
+  .tarjeta { padding: 25px; }
+  select { padding: 16px; }
+}
